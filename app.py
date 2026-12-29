@@ -57,5 +57,19 @@ def get_tasks():
     return jsonify(result)
 
 
+@app.route("/tasks/<int:task_id>", methods=["GET"])
+def get_task(task_id):
+    task = Task.query.get_or_404(task_id)
+    return jsonify(
+        {
+            "id": task.id,
+            "title": task.title,
+            "description": task.description,
+            "status": task.status,
+            "created_at": task.created_at.isoformat(),
+        }
+    )
+
+
 if __name__ == "__main__":
     app.run(debug=True)
