@@ -50,7 +50,7 @@ def get_tasks():
                 "title": t.title,
                 "description": t.description,
                 "status": t.status,
-                "created_at": t.create_at.isoformat,
+                "created_at": t.created_at.isoformat(),
             }
         )
 
